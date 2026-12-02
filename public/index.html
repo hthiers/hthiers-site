@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="/js/th-motion.js"></script>
     <style>
         /* Design system del sitio: ver docs/design-system.md */
         :root {
@@ -68,6 +69,14 @@
         }
 
         .nav-links a:hover { color: var(--ink); }
+
+        .nav-links a:not(.btn) {
+            background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+            padding-bottom: 2px;
+            transition: color 0.2s, background-size 0.25s;
+        }
+
+        .nav-links a:not(.btn):hover { background-size: 100% 1px; }
 
         .btn {
             display: inline-flex;
@@ -339,6 +348,39 @@
             color: var(--ink-3);
         }
 
+        /* ── Movimiento (design-system §7) ──
+           Lo que entra en pantalla: solo si th-motion.js marcó <html class="motion">;
+           sin esa clase todo se ve en su estado final. */
+        .feature-art g, .service svg * { transform-box: fill-box; transform-origin: center; }
+
+        .motion .feature-art .fa-arrow { opacity: 0; transform: translateX(-8px); }
+        .motion .feature-art .fa-check { opacity: 0; transform: scale(0.6); }
+
+        .motion .feature-art.is-visible .fa-arrow { animation: th-in 0.5s 0.1s ease-out forwards; }
+        .motion .feature-art.is-visible .fa-dash { animation: th-flow 0.8s 0.1s linear 2; }
+        .motion .feature-art.is-visible .fa-check { animation: th-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+        .motion .feature-art.is-visible .fa-check:nth-of-type(2) { animation-delay: 0.7s; }
+        .motion .feature-art.is-visible .fa-check:nth-of-type(3) { animation-delay: 0.9s; }
+        .motion .feature-art.is-visible .fa-check:nth-of-type(4) { animation-delay: 1.1s; }
+
+        @keyframes th-in { to { opacity: 1; transform: none; } }
+        @keyframes th-flow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+        @keyframes th-draw {
+            from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+            to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+        }
+
+        /* Al pasar el mouse: gestos mínimos, solo si el usuario no pidió menos movimiento */
+        @media (prefers-reduced-motion: no-preference) {
+            .feature:hover .fa-dash,
+            .motion .feature:hover .feature-art.is-visible .fa-dash { animation: th-flow 0.8s linear infinite; }
+
+            .service .ic-old, .service .ic-core { transition: opacity 0.3s, transform 0.3s; }
+            .service:hover .ic-old { opacity: 0.35; }
+            .service:hover .ic-core { transform: scale(1.25); }
+            .service:hover .ic-draw { animation: th-draw 0.7s ease-out; }
+        }
+
         @media (max-width: 960px) {
             .services { grid-template-columns: 1fr 1fr; }
             .clients { grid-template-columns: repeat(3, 1fr); }
@@ -399,20 +441,21 @@
             </div>
             <span class="link">Conocer el servicio <span>→</span></span>
         </div>
-        <div class="feature-art" aria-hidden="true">
+        <div class="feature-art" aria-hidden="true" data-reveal>
             <!-- Documento → datos validados -->
             <svg viewBox="0 0 360 220" fill="none" stroke="#1b1a17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M40 30h80l24 24v136H40z" fill="#faf8f3"/>
                 <path d="M120 30v24h24"/>
                 <path d="M58 82h66M58 102h56M58 122h66M58 142h40M58 162h52"/>
-                <path d="M168 110h36" stroke-dasharray="3 5"/>
-                <path d="M198 104l8 6-8 6"/>
+                <g class="fa-arrow">
+                    <path class="fa-dash" d="M168 110h36" stroke-dasharray="3 5"/>
+                    <path d="M198 104l8 6-8 6"/>
+                </g>
                 <rect x="224" y="52" width="104" height="116" rx="10" fill="#faf8f3"/>
                 <path d="M240 78h40M240 108h48M240 138h34"/>
-                <circle cx="306" cy="78" r="7" fill="#2f5d50" stroke="#2f5d50"/>
-                <circle cx="306" cy="108" r="7" fill="#2f5d50" stroke="#2f5d50"/>
-                <circle cx="306" cy="138" r="7" fill="#2f5d50" stroke="#2f5d50"/>
-                <path d="M302.5 78l2.5 2.5 4.5-4.5M302.5 108l2.5 2.5 4.5-4.5M302.5 138l2.5 2.5 4.5-4.5" stroke="#faf8f3"/>
+                <g class="fa-check"><circle cx="306" cy="78" r="7" fill="#2f5d50" stroke="#2f5d50"/><path d="M302.5 78l2.5 2.5 4.5-4.5" stroke="#faf8f3"/></g>
+                <g class="fa-check"><circle cx="306" cy="108" r="7" fill="#2f5d50" stroke="#2f5d50"/><path d="M302.5 108l2.5 2.5 4.5-4.5" stroke="#faf8f3"/></g>
+                <g class="fa-check"><circle cx="306" cy="138" r="7" fill="#2f5d50" stroke="#2f5d50"/><path d="M302.5 138l2.5 2.5 4.5-4.5" stroke="#faf8f3"/></g>
             </svg>
         </div>
     </a>
@@ -424,22 +467,22 @@
         </div>
         <div class="services">
             <div class="service">
-                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="14" width="22" height="28" rx="2"/><rect x="28" y="14" width="22" height="28" rx="11"/></svg>
+                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><rect class="ic-old" x="6" y="14" width="22" height="28" rx="2"/><rect x="28" y="14" width="22" height="28" rx="11"/></svg>
                 <h3>Modernización de sistemas legados</h3>
                 <p>Migración y refactorización hacia arquitecturas modernas, sin interrumpir las operaciones del negocio.</p>
             </div>
             <div class="service">
-                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="28" cy="28" r="20"/><circle cx="28" cy="28" r="8"/><path d="M28 8v12M28 36v12M8 28h12M36 28h12"/></svg>
+                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="28" cy="28" r="20"/><circle class="ic-core" cx="28" cy="28" r="8"/><path d="M28 8v12M28 36v12M8 28h12M36 28h12"/></svg>
                 <h3>Integración de agentes IA</h3>
                 <p>Agentes que se integran a sus flujos existentes para automatizar decisiones y tareas complejas.</p>
             </div>
             <div class="service">
-                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 40c8 0 8-24 16-24s8 24 16 24 8-24 12-24"/><circle cx="6" cy="40" r="2.5" fill="currentColor"/><circle cx="50" cy="16" r="2.5" fill="currentColor"/></svg>
+                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><path class="ic-draw" pathLength="1" d="M6 40c8 0 8-24 16-24s8 24 16 24 8-24 12-24"/><circle cx="6" cy="40" r="2.5" fill="currentColor"/><circle cx="50" cy="16" r="2.5" fill="currentColor"/></svg>
                 <h3>Automatización de procesos</h3>
                 <p>Procesos manuales y repetitivos convertidos en flujos automáticos: menos tiempo y menos errores.</p>
             </div>
             <div class="service">
-                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="32" y="8" width="16" height="16" rx="2"/><rect x="8" y="32" width="40" height="16" rx="2"/><path d="M16 24v8M40 24v8"/></svg>
+                <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="32" y="8" width="16" height="16" rx="2"/><rect x="8" y="32" width="40" height="16" rx="2"/><path class="ic-draw" pathLength="1" d="M16 24v8M40 24v8"/></svg>
                 <h3>Arquitectura y consultoría TI</h3>
                 <p>Diagnóstico técnico, arquitecturas escalables y asesoría estratégica para equipos de tecnología.</p>
             </div>

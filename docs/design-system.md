@@ -14,7 +14,8 @@ anterior (oscuro, Inter) y queda pendiente de migrar.
 1. **Calma antes que impacto.** Fondo claro y cálido, mucho espacio en blanco, poco texto por bloque.
    El sitio debe transmitir criterio, no entusiasmo.
 2. **La tipografía hace el trabajo.** Los titulares con serifa dan el carácter. No se usan degradados,
-   brillos, sombras ni efectos para "decorar".
+   brillos, sombras ni efectos para "decorar". El movimiento se permite solo cuando explica el proceso
+   (ver §7).
 3. **Un solo acento, usado con moderación.** El verde pizarra marca lo importante (etiquetas,
    confirmaciones en ilustraciones, hover del botón principal). Nunca como fondo de grandes áreas.
 4. **Ilustraciones de línea propias, no íconos genéricos.** Trazos de 1.5 px, formas geométricas
@@ -163,13 +164,51 @@ Tres columnas: marca y cargo, servicios, contacto. Debajo, una franja con © y e
 - Formas geométricas simples (rectángulos, círculos, curvas). Sin personas, robots ni "cerebros".
 - Cada ilustración cuenta una idea concreta (p. ej. documento → datos validados), no decora.
 - Ilustraciones decorativas llevan `aria-hidden="true"`.
+- Las piezas que se animan llevan una clase propia (`fa-check`, `ic-draw`…) para que el CSS las ubique;
+  los trazos que se "dibujan" usan `pathLength="1"`.
 
 ---
 
 ## 7. Interacción y responsive
 
-- Transiciones de 0.2s sobre `background`, `color`, `border-color` y `transform`. Sin animaciones al
-  cargar ni carruseles.
+- Transiciones de 0.2s sobre `background`, `color`, `border-color` y `transform`.
+- Los enlaces de texto de la navegación se subrayan con una línea de 1 px que crece de izquierda a
+  derecha en hover.
+
+### Movimiento
+
+El sitio puede moverse un poco, pero el movimiento tiene que **explicar algo**, no adornar. Reglas:
+
+1. **Cuenta el proceso.** Solo se anima lo que muestra una idea del servicio: un documento que pasa a
+   datos, validaciones que se cumplen una a una, una excepción que llega a revisión humana. Nada de
+   movimiento sin significado (flotar, latir, brillar).
+2. **Una vez, al entrar en pantalla.** Las animaciones corren cuando el elemento aparece en pantalla y
+   quedan en su estado final. Nada se repite en bucle. La única excepción es un hover: mientras el
+   cursor está encima, una ilustración puede repetir su gesto.
+3. **Nunca en el hero al cargar ni sobre el texto.** Titulares, párrafos y botones no se animan: se
+   leen apenas carga la página. Siguen prohibidos los carruseles, *marquees*, contadores, efectos de
+   máquina de escribir, parallax y degradados animados.
+4. **Corto y suave.** Cada paso dura entre 0.3 y 0.6 s, con `ease-out`; una secuencia completa dura
+   menos de 2 s. Desplazamientos de 8 px como máximo y escalas de 0.6 → 1 solo en elementos pequeños,
+   como los check.
+5. **Pocos por página.** Como máximo dos o tres piezas animadas al entrar en pantalla por página.
+6. **Hover solo en el gesto.** Las tarjetas que no son enlace (servicios) no cambian de fondo en hover,
+   para no parecer clicables: solo su ilustración hace un gesto mínimo (un trazo que se dibuja, una
+   forma que se atenúa o crece).
+7. **Accesible y a prueba de fallas.** Sin JS, sin `IntersectionObserver` o con
+   `prefers-reduced-motion: reduce`, todo se ve en su estado final y no hay animaciones de hover.
+
+Implementación: [public/js/th-motion.js](../public/js/th-motion.js) se carga en el `<head>` sin
+`defer`, agrega `<html class="motion">` y marca con `.is-visible` cada elemento con `data-reveal`
+cuando entra en pantalla. El CSS esconde el estado inicial solo bajo `.motion` y anima bajo
+`.is-visible`; los gestos de hover van dentro de `@media (prefers-reduced-motion: no-preference)`.
+Las ilustraciones SVG usan `transform-box: fill-box` para escalar cada pieza desde su centro.
+
+| Dónde | Qué se mueve |
+|---|---|
+| Home, tarjeta destacada | La flecha punteada avanza y los tres check aparecen uno tras otro; en hover la flecha fluye |
+| Home, tarjetas de servicio (hover) | Legado: la forma antigua se atenúa. Agentes: el núcleo crece. Procesos y arquitectura: el trazo se dibuja |
+| Landing, tarjeta "Validación automática" | Las validaciones aparecen una a una; la excepción llega tras una pausa |
 - **Breakpoints:** `960px` (servicios a 2 columnas, clientes a 3) y `760px` (todo a una columna;
   la navegación queda solo con el botón "Conversemos").
 - Sin scroll horizontal a ningún ancho; margen lateral mínimo 16px.
