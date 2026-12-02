@@ -49,6 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="/js/th-motion.js"></script>
     <style>
         /* Design system del sitio: ver docs/design-system.md */
         :root {
@@ -542,6 +543,18 @@
         .demo-card li .ok { color: var(--accent); font-weight: 600; }
         .demo-card li.review { font-weight: 600; }
 
+        /* Movimiento (design-system §7): las validaciones se marcan una a una al entrar
+           en pantalla; la última, la excepción, llega tras una pausa. Sin la clase
+           .motion (ver /js/th-motion.js) la tarjeta se ve completa. */
+        .motion .demo-card li { opacity: 0; transform: translateY(6px); }
+        .motion .demo-card.is-visible li { animation: th-in 0.45s ease-out forwards; }
+        .motion .demo-card.is-visible li:nth-child(1) { animation-delay: 0.2s; }
+        .motion .demo-card.is-visible li:nth-child(2) { animation-delay: 0.55s; }
+        .motion .demo-card.is-visible li:nth-child(3) { animation-delay: 0.9s; }
+        .motion .demo-card.is-visible li:nth-child(4) { animation-delay: 1.6s; }
+
+        @keyframes th-in { to { opacity: 1; transform: none; } }
+
         /* ── Precios ── */
         .pricing-grid {
             display: grid;
@@ -888,7 +901,7 @@
                     <a href="/automatizacion-ia/demo/" class="btn btn-ghost" data-ev="ver_demo" data-ev-loc="landing_demo">Ver la demo →</a>
                     <p class="note">Usa documentos de ejemplo. Con tus documentos, los campos y las reglas se adaptan a tu proceso.</p>
                 </div>
-                <div class="demo-card" aria-hidden="true">
+                <div class="demo-card" aria-hidden="true" data-reveal>
                     <p class="demo-card-head">Validación automática</p>
                     <p class="demo-card-title">Factura 12345 · Distribuidora Andina SpA</p>
                     <ul>
