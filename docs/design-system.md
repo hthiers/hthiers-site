@@ -4,8 +4,7 @@ Referencia visual del sitio. La implementación de referencia es la home,
 [public/index.html](../public/index.html): todo lo que se describe aquí está en su `<style>`.
 
 **Estado:** la home, [privacidad/](../public/privacidad/index.html) y la
-[landing](../public/automatizacion-ia/index.html) usan este sistema. La demo conserva el estilo
-anterior (oscuro, Inter) y queda pendiente de migrar.
+[landing](../public/automatizacion-ia/index.html) usan este sistema.
 
 ---
 
@@ -143,7 +142,7 @@ párrafo corto.
 
 ### Grilla de clientes (`.clients`)
 
-Seis columnas (3 en tablet, 2 en móvil). Tarjeta blanca con borde `--line`; logo en escala de grises
+Cuatro columnas (4 en tablet, 2 en móvil), para que 8 logos llenen dos filas. Tarjeta blanca con borde `--line`; logo en escala de grises
 al 60 % que recupera el color en hover. Logos claros: clase `.invert`.
 
 ### Bloque de cierre (`.closing`)
@@ -177,38 +176,51 @@ Tres columnas: marca y cargo, servicios, contacto. Debajo, una franja con © y e
 
 ### Movimiento
 
-El sitio puede moverse un poco, pero el movimiento tiene que **explicar algo**, no adornar. Reglas:
+El sitio puede moverse, pero el movimiento tiene que **explicar algo**, no adornar. Reglas:
 
-1. **Cuenta el proceso.** Solo se anima lo que muestra una idea del servicio: un documento que pasa a
-   datos, validaciones que se cumplen una a una, una excepción que llega a revisión humana. Nada de
-   movimiento sin significado (flotar, latir, brillar).
-2. **Una vez, al entrar en pantalla.** Las animaciones corren cuando el elemento aparece en pantalla y
-   quedan en su estado final. Nada se repite en bucle. La única excepción es un hover: mientras el
-   cursor está encima, una ilustración puede repetir su gesto.
-3. **Nunca en el hero al cargar ni sobre el texto.** Titulares, párrafos y botones no se animan: se
-   leen apenas carga la página. Siguen prohibidos los carruseles, *marquees*, contadores, efectos de
-   máquina de escribir, parallax y degradados animados.
-4. **Corto y suave.** Cada paso dura entre 0.3 y 0.6 s, con `ease-out`; una secuencia completa dura
-   menos de 2 s. Desplazamientos de 8 px como máximo y escalas de 0.6 → 1 solo en elementos pequeños,
-   como los check.
-5. **Pocos por página.** Como máximo dos o tres piezas animadas al entrar en pantalla por página.
-6. **Hover solo en el gesto.** Las tarjetas que no son enlace (servicios) no cambian de fondo en hover,
+1. **Cuenta el proceso.** Solo se anima lo que muestra una idea del servicio: información que viaja
+   entre fuentes y agentes, un agente que vigila, una alerta que llega, los pasos de un flujo. Nada de
+   movimiento sin significado (flotar, brillar, rebotar).
+2. **Dos tipos de movimiento.**
+   - **De entrada:** corre una vez cuando el elemento aparece en pantalla y queda en su estado final
+     (secciones que aparecen, una línea de tiempo que se dibuja). Cada paso dura entre 0.3 y 0.6 s
+     con `ease-out` (la línea de tiempo, a propósito, tarda más: muestra lo que *demora* enterarse);
+     desplazamientos de 8 px como máximo.
+   - **Continuo (desde 2026-12-21):** solo en **ilustraciones de agentes**, donde el bucle significa
+     que el agente trabaja todo el tiempo. Ciclos lentos (1.6–7.5 s), desfasados con
+     `animation-delay` negativo para que no laten al unísono. Repertorio cerrado:
+     - **Pulsos:** un trazo punteado en `--accent` (`stroke-dasharray: 0.1 16`, punta redonda,
+       3.5 px) que avanza sobre una línea `--ink-3` animando `stroke-dashoffset`.
+     - **Anillos que respiran:** un círculo de 1.5 px en `--accent` que crece y se desvanece (2.8 s)
+       alrededor de un agente o un aviso.
+     - **Parpadeo** suave (opacidad 1 → 0.3), solo para un punto de alerta.
+     - **Secuencias:** un borde interior de 1.5 px en `--accent` que recorre los pasos de un flujo.
+3. **Nunca sobre el texto.** Titulares, párrafos y botones no se animan: se leen apenas carga la
+   página. La ilustración del hero sí puede moverse (es una ilustración de agentes). Siguen prohibidos
+   los carruseles, *marquees*, contadores, efectos de máquina de escribir, parallax y degradados
+   animados.
+4. **Hover solo en el gesto.** Las tarjetas que no son enlace (servicios) no cambian de fondo en hover,
    para no parecer clicables: solo su ilustración hace un gesto mínimo (un trazo que se dibuja, una
-   forma que se atenúa o crece).
-7. **Accesible y a prueba de fallas.** Sin JS, sin `IntersectionObserver` o con
-   `prefers-reduced-motion: reduce`, todo se ve en su estado final y no hay animaciones de hover.
+   forma que crece).
+5. **Accesible y a prueba de fallas.** Sin JS, sin `IntersectionObserver` o con
+   `prefers-reduced-motion: reduce`, todo se ve en su estado final: sin entradas, sin bucles y sin
+   gestos de hover. Solo CSS (`@keyframes`), sin SMIL ni librerías.
 
 Implementación: [public/js/th-motion.js](../public/js/th-motion.js) se carga en el `<head>` sin
 `defer`, agrega `<html class="motion">` y marca con `.is-visible` cada elemento con `data-reveal`
-cuando entra en pantalla. El CSS esconde el estado inicial solo bajo `.motion` y anima bajo
+cuando asoma en pantalla. El CSS esconde el estado inicial solo bajo `.motion` y anima bajo
 `.is-visible`; los gestos de hover van dentro de `@media (prefers-reduced-motion: no-preference)`.
 Las ilustraciones SVG usan `transform-box: fill-box` para escalar cada pieza desde su centro.
 
 | Dónde | Qué se mueve |
 |---|---|
-| Home, tarjeta destacada | La flecha punteada avanza y los tres check aparecen uno tras otro; en hover la flecha fluye |
-| Home, tarjetas de servicio (hover) | Legado: la forma antigua se atenúa. Agentes: el núcleo crece. Procesos y arquitectura: el trazo se dibuja |
-| Landing, tarjeta "Validación automática" | Las validaciones aparecen una a una; la excepción llega tras una pausa |
+| Home, tarjeta destacada | Red de agentes: pulsos entre agentes (en ambos sentidos) y hacia documentos y sistemas; anillos que respiran; aviso que parpadea en el mensaje |
+| Home, tarjetas de servicio (hover) | Agentes: el núcleo crece. Capacitación, procesos y arquitectura: el trazo se dibuja |
+| Landing, hero | Fuentes → agente → salidas: pulsos, anillo del agente y alerta que parpadea |
+| Landing, problema | Línea de tiempo "sin agente / con agente" que se dibuja al entrar |
+| Landing, cuatro verbos | Lee: una línea recorre el documento. Discierne: un pulso toma una rama. Anticipa: la proyección avanza. Informa: el aviso parpadea |
+| Landing, solución | Los pasos del flujo se iluminan en secuencia |
+| Landing, todas las secciones | Aparecen al entrar en pantalla (opacidad y 8 px) |
 - **Breakpoints:** `960px` (servicios a 2 columnas, clientes a 3) y `760px` (todo a una columna;
   la navegación queda solo con el botón "Conversemos").
 - Sin scroll horizontal a ningún ancho; margen lateral mínimo 16px.

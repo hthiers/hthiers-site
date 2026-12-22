@@ -1,5 +1,7 @@
 # Plan: Demo de Automatización con IA en el sitio web
 
+> **Retirada el 2026-12-21.** La demo se eliminó del sitio al reposicionar el servicio como agentes de IA ([estrategia_agentes_ia.md](estrategia_agentes_ia.md)); `/automatizacion-ia/demo/` redirige a la landing. El código está en el historial de git (commit `bcb6910`). Este plan queda como referencia.
+
 **Fecha:** 2026-09-28 (reescritura de la versión del 2026-09-26)
 **Relación con otros documentos:**
 - [mvp_demo.md](mvp_demo.md) define **qué** muestra la demo: contrato de extracción (§4), validaciones y estados (§5), datos de ejemplo (§8). Este plan lo usa como fuente y no lo contradice.

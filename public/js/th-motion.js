@@ -25,7 +25,9 @@
                     obs.unobserve(e.target);
                 }
             });
-        }, { threshold: 0.4 });
+        // Se marca en cuanto asoma (con un margen inferior), no al 40 % visible: una
+        // sección más alta que 2,5 pantallas nunca llegaría a ese 40 % y quedaría oculta.
+        }, { rootMargin: '0px 0px -12% 0px' });
 
         document.querySelectorAll('[data-reveal]').forEach(function (el) {
             obs.observe(el);
