@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automatización de Procesos con IA para Empresas | Hernán Thiers</title>
-    <meta name="description" content="Automatizamos procesos administrativos, documentos y tareas repetitivas utilizando IA y software a medida. Solicita un diagnóstico gratuito.">
+    <title>Agentes de IA para los procesos de tu empresa | Hernán Thiers</title>
+    <meta name="description" content="Creamos agentes de IA que se conectan a tus sistemas, correos, mensajes y documentos para analizar lo que ocurre en tus procesos, detectar a tiempo lo que podría salir mal e informarte en minutos. Diagnóstico gratuito.">
     <link rel="canonical" href="https://thiers.cl/automatizacion-ia/">
 
     <!-- Open Graph: cómo se ve el enlace al compartirlo en LinkedIn o WhatsApp -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://thiers.cl/automatizacion-ia/">
-    <meta property="og:title" content="Automatiza tus procesos administrativos con IA">
-    <meta property="og:description" content="Procesamos documentos, extraemos la información y la conectamos con los sistemas que ya utilizas. Diagnóstico gratuito.">
+    <meta property="og:title" content="Agentes de IA que entienden lo que ocurre en tus procesos">
+    <meta property="og:description" content="Agentes que leen tus sistemas, correos, mensajes y documentos, detectan lo que requiere atención y te informan a tiempo. Diagnóstico gratuito.">
     <meta property="og:image" content="https://thiers.cl/automatizacion-ia/og-automatizacion.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_CL">
     <meta property="og:site_name" content="Thiers.cl">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Automatiza tus procesos administrativos con IA">
-    <meta name="twitter:description" content="Procesamos documentos, extraemos la información y la conectamos con los sistemas que ya utilizas.">
+    <meta name="twitter:title" content="Agentes de IA que entienden lo que ocurre en tus procesos">
+    <meta name="twitter:description" content="Agentes que leen tus sistemas, correos, mensajes y documentos, detectan lo que requiere atención y te informan a tiempo.">
     <meta name="twitter:image" content="https://thiers.cl/automatizacion-ia/og-automatizacion.png">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "Automatizaci\u00f3n Inteligente de Documentos",
-      "serviceType": "Automatizaci\u00f3n de procesos administrativos con IA",
-      "description": "Automatizaci\u00f3n de procesos administrativos y procesamiento de documentos utilizando IA, APIs y software a medida.",
+      "name": "Agentes de IA para procesos empresariales",
+      "serviceType": "Desarrollo e integraci\u00f3n de agentes de IA en procesos de negocio",
+      "description": "Agentes de IA que se integran a los procesos de la empresa \u2014sistemas, correos, mensajes y documentos\u2014 para analizar lo que ocurre, detectar se\u00f1ales tempranas e informar a tiempo. Incluye procesamiento inteligente de documentos.",
       "url": "https://thiers.cl/automatizacion-ia/",
       "areaServed": { "@type": "Country", "name": "Chile" },
       "provider": {
@@ -41,7 +41,7 @@
         "@type": "Offer",
         "priceCurrency": "CLP",
         "price": "590000",
-        "description": "Automatizaci\u00f3n b\u00e1sica de un proceso. Precio neto inicial; se confirma tras evaluar el proceso.",
+        "description": "Agente de IA para un proceso. Precio neto inicial; se confirma tras evaluar el proceso.",
         "availability": "https://schema.org/InStock"
       }
     }
@@ -49,6 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
     <style>
         /* Design system del sitio: ver docs/design-system.md */
         :root {
@@ -168,45 +169,49 @@
             max-width: 46ch;
         }
 
-        /* ── Diagrama del flujo (hero) ── */
-        .flow-diagram {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        /* ── Red del hero: fuentes → agente → salidas (SVG animado solo con CSS) ── */
+        .hero-art {
             background: var(--tint-1);
             border-radius: 20px;
-            padding: 48px 32px;
+            padding: 32px 24px;
         }
 
-        .flow-step {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            width: 100%;
-            max-width: 300px;
-            padding: 14px 20px;
-            background: var(--bg);
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 500;
+        .hero-art svg { display: block; width: 100%; height: auto; }
+
+        .net-box { fill: var(--bg); }
+        .net-text { font-family: var(--sans); font-size: 15px; font-weight: 500; fill: var(--ink); }
+        .net-agent-text { font-family: var(--sans); font-size: 14px; font-weight: 600; fill: var(--bg); }
+        .net-icon { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .net-line { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; }
+
+        /* Pulsos: un trazo punteado que avanza sobre la línea */
+        .net-flow {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-dasharray: 0.1 16;
+            animation: net-flow 1.6s linear infinite;
+        }
+        .net-flow.slow { animation-duration: 2.6s; }
+        @keyframes net-flow { to { stroke-dashoffset: -16.1; } }
+
+        /* Anillo que "respira" alrededor de un agente o un aviso */
+        .net-pulse {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 1.5;
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: net-pulse 2.8s ease-out infinite;
+        }
+        @keyframes net-pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.8); opacity: 0; }
         }
 
-        .flow-step .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--ink-3);
-            flex-shrink: 0;
-        }
-
-        .flow-step:nth-child(3) .dot { background: var(--accent); }
-
-        .flow-arrow {
-            color: var(--ink-3);
-            font-size: 18px;
-            line-height: 1;
-            padding: 8px 0;
-        }
+        .net-blink { animation: net-blink 2.8s ease-in-out infinite; }
+        @keyframes net-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
         /* ── Secciones: etiqueta arriba, título a la izquierda, bajada a la derecha ── */
         .section {
@@ -488,60 +493,6 @@
             max-width: 32ch;
         }
 
-        /* ── Demo (teaser: la demo completa vive en /automatizacion-ia/demo/) ── */
-        .demo-teaser {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .demo-teaser h2 { margin-bottom: 24px; }
-        .demo-teaser .lead { margin-bottom: 32px; }
-
-        .demo-teaser .note {
-            margin-top: 20px;
-            font-size: 14px;
-            color: var(--ink-3);
-            max-width: 46ch;
-        }
-
-        .demo-card {
-            padding: 36px;
-            background: var(--tint-1);
-            border-radius: 20px;
-        }
-
-        .demo-card-head {
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-
-        .demo-card-title {
-            font-family: var(--serif);
-            font-size: 24px;
-            line-height: 1.2;
-            letter-spacing: -0.01em;
-            margin-bottom: 20px;
-        }
-
-        .demo-card ul { list-style: none; }
-
-        .demo-card li {
-            display: flex;
-            gap: 12px;
-            padding: 12px 0;
-            border-top: 1px solid rgba(27, 26, 23, 0.12);
-            font-size: 15px;
-            line-height: 1.45;
-        }
-
-        .demo-card li .ok { color: var(--accent); font-weight: 600; }
-        .demo-card li.review { font-weight: 600; }
-
         /* ── Precios ── */
         .pricing-grid {
             display: grid;
@@ -711,6 +662,148 @@
 
         .legal a:hover { color: var(--ink); }
 
+        /* ── Línea de tiempo del problema: cuándo te enteras ── */
+        .timeline {
+            display: grid;
+            gap: 28px;
+            margin-bottom: 64px;
+            padding: 36px 40px;
+            background: var(--surface);
+            border-radius: 16px;
+        }
+
+        .tl-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 150px;
+            align-items: center;
+            gap: 24px;
+            font-size: 15px;
+        }
+
+        .tl-head { color: var(--ink-3); font-size: 13px; }
+        .tl-head span:last-child { text-align: right; }
+        .tl-label { font-weight: 500; }
+        .tl-time { text-align: right; color: var(--ink-2); }
+        .tl-row.agent .tl-time { color: var(--accent); font-weight: 600; }
+
+        .tl-track { position: relative; height: 2px; background: var(--line); }
+
+        .tl-track::before {
+            content: "";
+            position: absolute;
+            left: -5px;
+            top: -4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--ink);
+        }
+
+        .tl-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background: var(--ink-3);
+        }
+
+        .tl-row.agent .tl-bar { width: 6%; background: var(--accent); }
+
+        .tl-dot {
+            position: absolute;
+            top: -5px;
+            left: 100%;
+            width: 12px;
+            height: 12px;
+            margin-left: -6px;
+            border-radius: 50%;
+            background: var(--ink-3);
+        }
+
+        .tl-row.agent .tl-dot { left: 6%; background: var(--accent); }
+
+        /* Con JS, la línea se dibuja al entrar en pantalla */
+        .js .tl-bar { width: 0; transition: width 2.8s cubic-bezier(.45, 0, .2, 1) 0.3s; }
+        .js .tl-row.agent .tl-bar { width: 0; transition-duration: 0.6s; }
+        .js .tl-dot { opacity: 0; transition: opacity 0.3s 3.1s; }
+        .js .tl-row.agent .tl-dot { transition-delay: 0.9s; }
+        .js .in-view .tl-bar { width: 100%; }
+        .js .in-view .tl-row.agent .tl-bar { width: 6%; }
+        .js .in-view .tl-dot { opacity: 1; }
+        .in-view .tl-row.agent .tl-dot { animation: net-blink 2.8s ease-in-out 1.4s infinite; }
+
+        /* ── Ilustraciones de los cuatro verbos ── */
+        .verb-art {
+            display: block;
+            width: 72px;
+            height: 56px;
+            margin-bottom: 20px;
+            overflow: visible;
+        }
+
+        .verb-art .ink { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .verb-art .soft { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; }
+        .verb-art .acc { fill: var(--accent); }
+
+        .verb-scan {
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linecap: round;
+            animation: verb-scan 3.2s ease-in-out infinite;
+        }
+        @keyframes verb-scan {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(30px); }
+        }
+
+        .verb-dash {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-dasharray: 3 4;
+            animation: verb-dash 1.2s linear infinite;
+        }
+        @keyframes verb-dash { to { stroke-dashoffset: -14; } }
+
+        /* ── Flujo de la solución: se ilumina paso a paso ── */
+        .solution-flow .node { animation: node-on 7.5s ease-in-out infinite; }
+        .solution-flow .node:nth-child(3) { animation-delay: 1.5s; }
+        .solution-flow .node:nth-child(5) { animation-delay: 3s; }
+        .solution-flow .node:nth-child(7) { animation-delay: 4.5s; }
+        .solution-flow .node:nth-child(9) { animation-delay: 6s; }
+        @keyframes node-on {
+            0%, 24%, 100% { box-shadow: inset 0 0 0 1.5px transparent; }
+            6%, 16% { box-shadow: inset 0 0 0 1.5px var(--accent); }
+        }
+
+        .solution-flow .arrow { animation: arrow-on 7.5s ease-in-out infinite; }
+        .solution-flow .arrow:nth-child(2) { animation-delay: 0.9s; }
+        .solution-flow .arrow:nth-child(4) { animation-delay: 2.4s; }
+        .solution-flow .arrow:nth-child(6) { animation-delay: 3.9s; }
+        .solution-flow .arrow:nth-child(8) { animation-delay: 5.4s; }
+        @keyframes arrow-on {
+            0%, 14%, 100% { color: var(--ink-3); }
+            5%, 9% { color: var(--accent); }
+        }
+
+        /* ── Las secciones aparecen al hacer scroll (la clase la pone el script) ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.in-view { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .net-flow, .net-pulse, .net-blink, .verb-scan, .verb-dash,
+            .solution-flow .node, .solution-flow .arrow, .tl-dot { animation: none !important; }
+            .net-pulse { opacity: 0; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .js .tl-bar, .js .tl-dot { transition: none; }
+        }
+
         @media (max-width: 960px) {
             .cards-grid.cols-4 { grid-template-columns: 1fr 1fr; }
             .pricing-grid { grid-template-columns: 1fr 1fr; }
@@ -720,7 +813,11 @@
         @media (max-width: 760px) {
             .wrap { padding: 0 16px; }
             .hero { grid-template-columns: 1fr; gap: 40px; padding: 64px 0 24px; }
-            .flow-diagram { padding: 32px 20px; }
+            .hero-art { padding: 24px 12px; }
+            .timeline { padding: 28px 22px; gap: 24px; }
+            .tl-row { grid-template-columns: 1fr auto; gap: 10px 16px; }
+            .tl-row .tl-track { grid-column: 1 / -1; order: 3; }
+            .tl-head { display: none; }
             .section { grid-template-columns: 1fr; padding-top: 88px; }
             .section > h2, .section > .lead, .closing .cta-row { grid-column: 1 / -1; }
             h2 { margin-bottom: 24px; }
@@ -730,10 +827,8 @@
             .solution-flow .arrow { transform: rotate(90deg); justify-content: center; }
             .steps { grid-template-columns: 1fr 1fr; }
             .experience-box, .highlight-box { padding: 32px 24px; }
-            .ba-grid, .demo-teaser { grid-template-columns: 1fr; }
-            .demo-teaser { gap: 40px; }
+            .ba-grid { grid-template-columns: 1fr; }
             .ba-col { padding: 28px 24px; }
-            .demo-card { padding: 28px 22px; }
             .pricing-grid { grid-template-columns: 1fr; }
             .faq-item summary { font-size: 21px; }
             .section.closing { margin-top: 88px; padding: 48px 24px; border-radius: 18px; }
@@ -746,7 +841,7 @@
     <div class="topbar-outer">
         <div class="wrap topbar">
             <a href="/" class="brand">Hernán Thiers</a>
-            <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20un%20diagn%C3%B3stico%20gratuito%20para%20automatizar%20un%20proceso%20%28ref%3A%20topbar%29" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-ev="cta_whatsapp" data-ev-loc="topbar">
+            <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20un%20diagn%C3%B3stico%20gratuito%20para%20llevar%20un%20agente%20de%20IA%20a%20un%20proceso%20%28ref%3A%20topbar%29" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-ev="cta_whatsapp" data-ev-loc="topbar">
                 Hablar por WhatsApp
             </a>
         </div>
@@ -757,60 +852,109 @@
         <!-- ── Hero ── -->
         <div class="hero">
             <div>
-                <h1>Automatiza tus procesos administrativos con IA</h1>
-                <p class="sub">Reduce el trabajo manual de tu equipo. Procesamos documentos, extraemos información y conectamos tus procesos con los sistemas que ya utilizas.</p>
+                <h1>Agentes de IA que entienden lo que ocurre en tus procesos</h1>
+                <p class="sub">Creamos agentes que se conectan a tus sistemas, correos, mensajes y documentos. Analizan lo que está pasando, detectan a tiempo lo que podría salir mal y te informan en minutos, no al cierre de mes.</p>
 
                 <div class="cta-row">
-                    <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20para%20automatizar%20un%20proceso%20%28ref%3A%20hero%29" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-ev="cta_whatsapp" data-ev-loc="hero">
+                    <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20para%20llevar%20un%20agente%20de%20IA%20a%20un%20proceso%20%28ref%3A%20hero%29" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-ev="cta_whatsapp" data-ev-loc="hero">
                         Solicita un diagnóstico gratuito
                     </a>
-                    <a href="#demo" class="btn btn-ghost" data-ev="ver_como_funciona" data-ev-loc="hero">Ver cómo funciona</a>
                 </div>
 
-                <p class="support">Analizamos uno de tus procesos actuales y te mostramos qué partes pueden automatizarse, cuánto trabajo puedes ahorrar y qué solución necesitas.</p>
+                <p class="support">Revisamos uno de tus procesos y te mostramos qué podría leer, vigilar e informar un agente, y qué decisiones seguirían en manos de tu equipo.</p>
             </div>
 
-            <div class="flow-diagram">
-                <div class="flow-step"><span class="dot"></span> PDF / Correo</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step"><span class="dot"></span> IA extrae la información</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step"><span class="dot"></span> Validación</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step"><span class="dot"></span> Sistema / Excel / ERP</div>
+            <!-- Fuentes → agente → salidas. Los pulsos son trazos punteados animados con CSS. -->
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 460 372">
+                    <path class="net-line" d="M156 47C196 47 200 182 224 182M156 137C192 137 200 182 224 182M156 227C192 227 200 182 224 182M156 317C196 317 200 182 224 182M300 182C316 182 316 108 334 108M300 182H334M300 182C316 182 316 256 334 256"/>
+                    <path class="net-flow" d="M156 47C196 47 200 182 224 182"/>
+                    <path class="net-flow slow" d="M156 137C192 137 200 182 224 182" style="animation-delay:-0.7s"/>
+                    <path class="net-flow" d="M156 227C192 227 200 182 224 182" style="animation-delay:-1.1s"/>
+                    <path class="net-flow slow" d="M156 317C196 317 200 182 224 182" style="animation-delay:-0.3s"/>
+                    <path class="net-flow" d="M300 182C316 182 316 108 334 108"/>
+                    <path class="net-flow slow" d="M300 182H334" style="animation-delay:-1.2s"/>
+                    <path class="net-flow" d="M300 182C316 182 316 256 334 256" style="animation-delay:-0.5s"/>
+
+                    <rect class="net-box" x="8" y="24" width="148" height="46" rx="12"/>
+                    <rect class="net-box" x="8" y="114" width="148" height="46" rx="12"/>
+                    <rect class="net-box" x="8" y="204" width="148" height="46" rx="12"/>
+                    <rect class="net-box" x="8" y="294" width="148" height="46" rx="12"/>
+                    <path class="net-icon" d="M22 39h18v15H22zM22 43.5h18"/>
+                    <path class="net-icon" d="M22 130h18v14H22zM22 131.5l9 6.5 9-6.5"/>
+                    <path class="net-icon" d="M24 219h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4h-2a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/>
+                    <path class="net-icon" d="M24 308h9l5 5v14H24zM33 308v5h5"/>
+                    <text class="net-text" x="50" y="52">Sistemas</text>
+                    <text class="net-text" x="50" y="142">Correos</text>
+                    <text class="net-text" x="50" y="232">Mensajes</text>
+                    <text class="net-text" x="50" y="322">Documentos</text>
+
+                    <circle class="net-pulse" cx="262" cy="182" r="38"/>
+                    <circle class="net-pulse" cx="262" cy="182" r="38" style="animation-delay:-1.4s"/>
+                    <circle cx="262" cy="182" r="38" fill="#2f5d50"/>
+                    <text class="net-agent-text" x="262" y="187" text-anchor="middle">Agente</text>
+
+                    <rect class="net-box" x="334" y="86" width="118" height="44" rx="12"/>
+                    <rect class="net-box" x="334" y="160" width="118" height="44" rx="12"/>
+                    <rect class="net-box" x="334" y="234" width="118" height="44" rx="12"/>
+                    <circle class="net-blink" cx="354" cy="108" r="4.5" fill="#2f5d50"/>
+                    <circle cx="354" cy="182" r="4" fill="#8c887d"/>
+                    <circle cx="354" cy="256" r="4" fill="#8c887d"/>
+                    <text class="net-text" x="368" y="113">Alerta</text>
+                    <text class="net-text" x="368" y="187">Informe</text>
+                    <text class="net-text" x="368" y="261">Registro</text>
+                </svg>
             </div>
         </div>
 
         <!-- ── Problema ── -->
         <div class="section">
             <p class="section-label">El problema</p>
-            <h2>¿Cuánto tiempo pierde tu equipo haciendo tareas que podrían automatizarse?</h2>
-            <p class="lead">Abrir documentos, copiar datos, completar Excel, revisar información, enviar correos y traspasar datos entre sistemas son tareas necesarias, pero no necesariamente tienen que hacerse manualmente.</p>
+            <h2>La información para decidir ya existe. El problema es que llega tarde.</h2>
+            <p class="lead">Está repartida entre el ERP, los correos, los mensajes del equipo, las planillas y los documentos. Alguien tiene que juntarla, revisarla e interpretarla, y cuando el informe por fin llega, el problema ya ocurrió.</p>
+
+            <div class="timeline" role="img" aria-label="Sin agente, te enteras de un problema en el informe de cierre de mes. Con un agente, te enteras en minutos.">
+                <div class="tl-row tl-head" aria-hidden="true">
+                    <span></span>
+                    <span>Ocurre algo en el proceso…</span>
+                    <span>…y te enteras</span>
+                </div>
+                <div class="tl-row" aria-hidden="true">
+                    <span class="tl-label">Sin agente</span>
+                    <span class="tl-track"><span class="tl-bar"></span><span class="tl-dot"></span></span>
+                    <span class="tl-time">al cierre de mes</span>
+                </div>
+                <div class="tl-row agent" aria-hidden="true">
+                    <span class="tl-label">Con agente</span>
+                    <span class="tl-track"><span class="tl-bar"></span><span class="tl-dot"></span></span>
+                    <span class="tl-time">en minutos</span>
+                </div>
+            </div>
 
             <div class="cards-grid">
                 <div class="problem-card">
-                    <h3>Documentos</h3>
-                    <p>Revisar PDFs, facturas, formularios y otros documentos.</p>
-                </div>
-                <div class="problem-card">
-                    <h3>Digitación</h3>
-                    <p>Copiar información manualmente entre documentos y sistemas.</p>
-                </div>
-                <div class="problem-card">
-                    <h3>Excel</h3>
-                    <p>Consolidar y actualizar planillas constantemente.</p>
-                </div>
-                <div class="problem-card">
-                    <h3>Correos</h3>
-                    <p>Revisar, clasificar y responder solicitudes repetitivas.</p>
-                </div>
-                <div class="problem-card">
-                    <h3>Reportes</h3>
-                    <p>Recopilar información manualmente para generar informes.</p>
+                    <h3>Correos y mensajes</h3>
+                    <p>Solicitudes, reclamos y avisos que llegan por varios canales y que nadie consolida.</p>
                 </div>
                 <div class="problem-card">
                     <h3>Sistemas</h3>
-                    <p>Ingresar la misma información en diferentes plataformas.</p>
+                    <p>Datos en el ERP o el CRM que solo se miran a fondo al cierre del mes.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Documentos</h3>
+                    <p>Facturas, órdenes de compra y contratos revisados uno por uno.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Planillas</h3>
+                    <p>Excel consolidados a mano para responder preguntas que se repiten.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Reportes</h3>
+                    <p>Informes que describen lo que ya pasó, no lo que está pasando.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Señales que se escapan</h3>
+                    <p>Atrasos, desvíos y clientes molestos que se notan cuando ya es tarde para evitarlos.</p>
                 </div>
             </div>
         </div>
@@ -818,29 +962,58 @@
         <!-- ── Solución ── -->
         <div class="section" id="solucion">
             <p class="section-label">La solución</p>
-            <h2>Nosotros automatizamos el proceso completo</h2>
-            <p class="lead">Diseñamos una solución adaptada al proceso real de tu empresa. La IA se encarga de interpretar la información y el software se encarga de procesarla, validarla y llevarla al lugar donde necesitas utilizarla.</p>
+            <h2>Un agente de IA trabajando dentro de tu proceso</h2>
+            <p class="lead">Un agente no es un chatbot. Es software con IA que se conecta a las fuentes de tu proceso, lee lo que entra, lo cruza con tus datos y tus reglas, y decide qué corresponde: registrar, alertar, preparar una respuesta o derivar a una persona.</p>
 
             <div class="solution-flow">
-                <div class="node">Documento / correo</div>
+                <div class="node">Sistemas, correos, mensajes y documentos</div>
                 <div class="arrow">→</div>
-                <div class="node">Lectura automática</div>
+                <div class="node">Lee e interpreta</div>
                 <div class="arrow">→</div>
-                <div class="node ai">IA extrae la información</div>
+                <div class="node ai">Cruza y analiza con IA</div>
                 <div class="arrow">→</div>
-                <div class="node">Validación</div>
+                <div class="node">Detecta lo que importa</div>
                 <div class="arrow">→</div>
-                <div class="node">Sistema / Excel / Base de datos</div>
+                <div class="node">Informa, alerta o actúa</div>
             </div>
 
-            <p class="solution-highlight">La persona deja de hacer el trabajo repetitivo y pasa a revisar únicamente los casos que requieren atención.</p>
+            <p class="solution-highlight">Tu equipo deja de buscar la información y pasa a decidir con ella.</p>
+        </div>
+
+        <!-- ── Qué hace un agente ── -->
+        <div class="section">
+            <p class="section-label">Qué hace un agente</p>
+            <h2>Lee, discierne, anticipa e informa</h2>
+
+            <div class="cards-grid cols-4">
+                <div class="problem-card">
+                    <svg class="verb-art" viewBox="0 0 72 56" aria-hidden="true"><path class="ink" d="M18 4h26l10 10v38H18zM44 4v10h10"/><path class="soft" d="M25 22h22M25 30h18M25 38h22M25 46h12"/><path class="verb-scan" d="M12 14h48"/></svg>
+                    <h3>Lee</h3>
+                    <p>Correos, mensajes, documentos y registros de tus sistemas, a medida que llegan y sin que nadie tenga que abrirlos.</p>
+                </div>
+                <div class="problem-card">
+                    <svg class="verb-art" viewBox="0 0 72 56" aria-hidden="true"><path class="soft" d="M4 28h22C38 28 40 12 54 12M26 28C38 28 40 44 54 44"/><path class="net-flow" d="M4 28h22C38 28 40 44 54 44"/><circle class="ink" cx="60" cy="12" r="5"/><circle class="acc" cx="60" cy="44" r="5"/></svg>
+                    <h3>Discierne</h3>
+                    <p>Separa lo rutinario de lo que requiere atención: clasifica, prioriza y aplica las reglas de tu negocio.</p>
+                </div>
+                <div class="problem-card">
+                    <svg class="verb-art" viewBox="0 0 72 56" aria-hidden="true"><path class="soft" d="M4 50h64"/><path class="ink" d="M6 42l10-5 9 3 11-12"/><path class="verb-dash" d="M36 28l12-8 14-10"/><circle class="net-pulse" cx="62" cy="10" r="4"/><circle class="acc" cx="62" cy="10" r="4"/></svg>
+                    <h3>Anticipa</h3>
+                    <p>Detecta señales tempranas, como atrasos que se acumulan, montos fuera de rango o reclamos que se repiten, y avisa antes de que escalen.</p>
+                </div>
+                <div class="problem-card">
+                    <svg class="verb-art" viewBox="0 0 72 56" aria-hidden="true"><rect class="ink" x="8" y="14" width="50" height="36" rx="6"/><path class="soft" d="M17 27h26M17 35h32M17 43h18"/><circle class="net-pulse" cx="58" cy="14" r="6"/><circle class="acc net-blink" cx="58" cy="14" r="6"/></svg>
+                    <h3>Informa</h3>
+                    <p>Envía alertas en el momento y resúmenes diarios, prepara respuestas y deja todo registrado en tu sistema.</p>
+                </div>
+            </div>
         </div>
 
         <!-- ── Antes / Después ── -->
         <div class="section" id="antes-despues">
-            <p class="section-label">Ejemplo concreto</p>
-            <h2>Por ejemplo: el procesamiento de tus facturas de compra</h2>
-            <p class="lead">El mismo documento, el mismo resultado final. Lo que cambia es quién hace cada paso.</p>
+            <p class="section-label">Un caso concreto</p>
+            <h2>Por ejemplo: un agente para tus facturas de compra</h2>
+            <p class="lead">La lectura de documentos es el caso más fácil de ver. El agente no solo lee la factura: la cruza con la orden de compra y avisa cuando algo no cuadra.</p>
 
             <div class="ba-grid">
                 <div class="ba-col before">
@@ -850,101 +1023,72 @@
                         <li>Recibir la factura</li>
                         <li class="manual">Abrir el PDF</li>
                         <li class="manual">Leer y ubicar los datos</li>
-                        <li class="manual">Copiar el RUT del emisor</li>
-                        <li class="manual">Copiar el proveedor</li>
-                        <li class="manual">Copiar folio y fecha</li>
+                        <li class="manual">Copiar RUT, proveedor, folio y fecha</li>
                         <li class="manual">Copiar neto, IVA y total</li>
+                        <li class="manual">Buscar la orden de compra y comparar</li>
                         <li class="manual">Ingresar todo al sistema</li>
                         <li class="manual">Revisar que no haya errores</li>
                     </ul>
-                    <p class="ba-foot">Cada documento vuelve a empezar desde cero.</p>
+                    <p class="ba-foot">Las diferencias se descubren tarde, si es que se descubren.</p>
                 </div>
 
                 <div class="ba-col after">
                     <p class="ba-head">Después</p>
-                    <p class="ba-sub">El proceso corre solo; la persona revisa.</p>
+                    <p class="ba-sub">El agente trabaja; la persona decide.</p>
                     <ul class="ba-list">
-                        <li>Recibir la factura</li>
-                        <li>La IA procesa el documento</li>
-                        <li>Información estructurada</li>
-                        <li>Validación automática</li>
-                        <li class="review">Revisar solo las excepciones</li>
-                        <li>Sistema / Excel / ERP</li>
+                        <li>Llega la factura</li>
+                        <li>El agente la lee y extrae los datos</li>
+                        <li>La cruza con la orden de compra y tus reglas</li>
+                        <li>Registra lo que cuadra en tu sistema</li>
+                        <li class="review">Alerta las diferencias para revisión</li>
                     </ul>
                     <p class="ba-foot">El trabajo manual queda acotado a lo que de verdad necesita criterio.</p>
                 </div>
             </div>
 
-            <p class="ba-quote">Lo que antes requería minutos de trabajo por documento puede convertirse en un proceso automático.</p>
+            <p class="ba-quote">El mismo enfoque sirve para correos, mensajes y registros: el agente lee lo que entra y te avisa lo que importa.</p>
         </div>
 
-        <!-- ── Demo (la demo completa está en /automatizacion-ia/demo/) ── -->
-        <div class="section" id="demo">
-            <p class="section-label">Demo</p>
-            <div class="demo-teaser">
-                <div>
-                    <h2>Míralo funcionando</h2>
-                    <p class="lead">Elige un documento de ejemplo y mira cómo se lee, cómo el software valida cada dato y cómo queda listo para tu sistema. También verás qué pasa cuando algo no cuadra.</p>
-                    <a href="/automatizacion-ia/demo/" class="btn btn-ghost" data-ev="ver_demo" data-ev-loc="landing_demo">Ver la demo →</a>
-                    <p class="note">Usa documentos de ejemplo. Con tus documentos, los campos y las reglas se adaptan a tu proceso.</p>
-                </div>
-                <div class="demo-card" aria-hidden="true">
-                    <p class="demo-card-head">Validación automática</p>
-                    <p class="demo-card-title">Factura 12345 · Distribuidora Andina SpA</p>
-                    <ul>
-                        <li><span class="ok">✓</span> RUT del proveedor válido</li>
-                        <li><span class="ok">✓</span> IVA corresponde al 19 % del neto</li>
-                        <li><span class="ok">✓</span> Total consistente con neto más IVA</li>
-                        <li class="review"><span class="ok">⚠</span> Falta la orden de compra: pasa a revisión humana</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── Qué podemos automatizar ── -->
+        <!-- ── Dónde trabaja un agente ── -->
         <div class="section">
             <p class="section-label">Alcance</p>
-            <h2>¿Qué procesos podemos automatizar?</h2>
+            <h2>¿Dónde puede trabajar un agente?</h2>
 
             <div class="cards-grid cols-4">
                 <div class="problem-card auto-card">
-                    <h3>Documentos</h3>
+                    <h3>Administración y finanzas</h3>
                     <ul>
-                        <li>Facturas</li>
-                        <li>Órdenes de compra</li>
-                        <li>Formularios</li>
-                        <li>Cotizaciones</li>
-                        <li>Informes</li>
-                        <li>PDF y documentos escaneados</li>
+                        <li>Facturas contra órdenes de compra</li>
+                        <li>Pagos y cobranzas atrasadas</li>
+                        <li>Gastos fuera de lo habitual</li>
+                        <li>Conciliación de información</li>
                     </ul>
                 </div>
                 <div class="problem-card auto-card">
-                    <h3>Información</h3>
+                    <h3>Ventas y atención</h3>
                     <ul>
-                        <li>Extracción de datos</li>
-                        <li>Clasificación</li>
-                        <li>Validación</li>
-                        <li>Consolidación</li>
-                        <li>Transformación de información</li>
+                        <li>Correos y mensajes clasificados</li>
+                        <li>Solicitudes extraídas y derivadas</li>
+                        <li>Respuestas preparadas</li>
+                        <li>Clientes que muestran señales de riesgo</li>
                     </ul>
                 </div>
                 <div class="problem-card auto-card">
-                    <h3>Comunicación</h3>
+                    <h3>Operaciones y logística</h3>
                     <ul>
-                        <li>Clasificación de correos</li>
-                        <li>Extracción de solicitudes</li>
-                        <li>Generación de respuestas</li>
-                        <li>Notificaciones automáticas</li>
+                        <li>Seguimiento de pedidos y despachos</li>
+                        <li>Guías cruzadas con pedidos</li>
+                        <li>Avisos de atraso o quiebre</li>
+                        <li>Registros actualizados entre sistemas</li>
                     </ul>
                 </div>
                 <div class="problem-card auto-card">
-                    <h3>Procesos</h3>
+                    <h3>Gerencia</h3>
                     <ul>
-                        <li>Ingreso de datos</li>
-                        <li>Generación de reportes</li>
-                        <li>Traspaso de información</li>
-                        <li>Actualización de registros</li>
-                        <li>Flujos de aprobación</li>
+                        <li>Resumen diario de lo que ocurrió</li>
+                        <li>Qué requiere una decisión hoy</li>
+                        <li>Indicadores que se desvían</li>
+                        <li>Reportes sin consolidar a mano</li>
                     </ul>
                 </div>
             </div>
@@ -953,13 +1097,15 @@
         <!-- ── Integraciones ── -->
         <div class="section">
             <p class="section-label">Integraciones</p>
-            <h2>La automatización se adapta a tus sistemas</h2>
-            <p class="lead">No necesitas reemplazar tus sistemas actuales. Podemos conectar la automatización con las herramientas que ya utiliza tu empresa.</p>
+            <h2>El agente trabaja con tus sistemas</h2>
+            <p class="lead">No necesitas reemplazar lo que ya usas. El agente se conecta a las herramientas y los canales por donde hoy pasa la información de tu empresa.</p>
 
             <div class="integrations-row">
+                <span class="integration-tag">Correo</span>
+                <span class="integration-tag">WhatsApp</span>
                 <span class="integration-tag">Excel</span>
+                <span class="integration-tag">Google Sheets</span>
                 <span class="integration-tag">CSV</span>
-                <span class="integration-tag">Email</span>
                 <span class="integration-tag">APIs REST</span>
                 <span class="integration-tag">MySQL</span>
                 <span class="integration-tag">PostgreSQL</span>
@@ -967,51 +1113,50 @@
                 <span class="integration-tag">CRM</span>
                 <span class="integration-tag">Google Drive</span>
                 <span class="integration-tag">Sistemas internos</span>
-                <span class="integration-tag">Bases de datos</span>
             </div>
 
-            <div class="highlight-box">No reemplazamos necesariamente tu software. Automatizamos lo que ocurre alrededor de él.</div>
+            <div class="highlight-box">No reemplazamos tu software. Ponemos un agente a trabajar alrededor de él.</div>
         </div>
 
         <!-- ── Cómo funciona ── -->
         <div class="section">
             <p class="section-label">Cómo funciona</p>
-            <h2>De un proceso manual a una automatización</h2>
+            <h2>De un proceso a un agente en producción</h2>
 
             <div class="steps">
                 <div class="step">
                     <div class="step-num">01</div>
                     <div class="step-body">
                         <h3>Analizamos</h3>
-                        <p>Revisamos cómo funciona actualmente el proceso.</p>
+                        <p>Revisamos cómo funciona el proceso y de dónde viene la información.</p>
                     </div>
                 </div>
                 <div class="step">
                     <div class="step-num">02</div>
                     <div class="step-body">
-                        <h3>Identificamos</h3>
-                        <p>Detectamos qué tareas pueden automatizarse y qué información debe procesarse.</p>
+                        <h3>Definimos</h3>
+                        <p>Qué debe leer, vigilar e informar el agente, y dónde se necesita criterio humano.</p>
                     </div>
                 </div>
                 <div class="step">
                     <div class="step-num">03</div>
                     <div class="step-body">
                         <h3>Diseñamos</h3>
-                        <p>Definimos una solución utilizando IA, APIs y software a medida.</p>
+                        <p>Las reglas, los límites y qué puede hacer el agente por su cuenta.</p>
                     </div>
                 </div>
                 <div class="step">
                     <div class="step-num">04</div>
                     <div class="step-body">
                         <h3>Implementamos</h3>
-                        <p>Construimos e integramos la automatización con tus sistemas.</p>
+                        <p>Conectamos el agente a tus sistemas y lo ponemos a trabajar con datos reales.</p>
                     </div>
                 </div>
                 <div class="step">
                     <div class="step-num">05</div>
                     <div class="step-body">
                         <h3>Acompañamos</h3>
-                        <p>Mantenemos y mejoramos la solución después de su implementación.</p>
+                        <p>Supervisamos lo que hace y ajustamos sus reglas y alertas.</p>
                     </div>
                 </div>
             </div>
@@ -1024,7 +1169,7 @@
 
             <div class="experience-box">
                 <div>
-                    <p>Soy ingeniero informático con más de 15 años de experiencia en desarrollo de software, integración de sistemas, APIs, bases de datos y automatización, trabajando con clientes en Chile y en el extranjero.</p>
+                    <p>Soy ingeniero informático con más de 15 años de experiencia en desarrollo de software, integración de sistemas, APIs, bases de datos y automatización, trabajando con clientes en Chile y en el extranjero. Hoy aplico esa experiencia a construir agentes de IA que funcionan dentro de procesos reales.</p>
                     <p class="quote">La IA acelera el desarrollo. La experiencia permite construir una solución que realmente funcione en producción.</p>
                 </div>
             </div>
@@ -1033,54 +1178,54 @@
         <!-- ── Precios ── -->
         <div class="section" id="precios">
             <p class="section-label">Oferta comercial</p>
-            <h2>Comienza con una automatización concreta</h2>
+            <h2>Comienza con un agente en un proceso concreto</h2>
             <p class="lead">Precios iniciales/orientativos. Se confirman después de evaluar el proceso de tu empresa.</p>
 
             <div class="pricing-grid">
                 <div class="price-card">
                     <h3>Diagnóstico</h3>
                     <div class="price">Gratis</div>
-                    <p class="offer">Mándanos 20 de tus documentos reales. Los procesamos y te mostramos el resultado, sin costo.</p>
+                    <p class="offer">Cuéntanos un proceso o mándanos 20 de tus documentos reales. Te mostramos qué haría un agente con ellos, sin costo.</p>
                     <ul>
                         <li>Reunión de 20–30 minutos</li>
                         <li>Revisión de un proceso</li>
-                        <li>Identificación de oportunidades</li>
+                        <li>Qué podría leer e informar un agente</li>
                         <li>Recomendación inicial</li>
                     </ul>
                     <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20%28ref%3A%20precio-diagnostico%29" target="_blank" rel="noopener noreferrer" class="btn-price" data-ev="cta_whatsapp" data-ev-loc="precio_diagnostico">Solicitar diagnóstico</a>
                 </div>
                 <div class="price-card featured">
-                    <h3>Automatización Básica</h3>
+                    <h3>Agente para un proceso</h3>
                     <div class="price">Desde $590.000</div>
                     <ul>
-                        <li>Un proceso automatizado</li>
-                        <li>Procesamiento de documentos</li>
-                        <li>Extracción mediante IA</li>
-                        <li>Validación y salida estructurada</li>
+                        <li>Un agente en un proceso</li>
+                        <li>Lectura de correos, mensajes o documentos</li>
+                        <li>Análisis y validación con IA</li>
+                        <li>Alertas o informe estructurado</li>
                         <li>Integración básica</li>
                         <li>30 días de soporte</li>
                     </ul>
-                    <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20automatizar%20un%20proceso%20%28ref%3A%20precio-basica%29" target="_blank" rel="noopener noreferrer" class="btn-price" data-ev="cta_whatsapp" data-ev-loc="precio_basica">Quiero automatizar un proceso</a>
+                    <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20un%20agente%20de%20IA%20para%20un%20proceso%20%28ref%3A%20precio-basica%29" target="_blank" rel="noopener noreferrer" class="btn-price" data-ev="cta_whatsapp" data-ev-loc="precio_basica">Quiero un agente para un proceso</a>
                 </div>
                 <div class="price-card">
-                    <h3>Automatización Integrada</h3>
+                    <h3>Agente integrado</h3>
                     <div class="price">Desde $990.000</div>
                     <ul>
-                        <li>Automatización del proceso + IA</li>
-                        <li>Base de datos</li>
-                        <li>API o integración con sistema existente</li>
-                        <li>Procesamiento y registro automático</li>
+                        <li>Agente conectado a tus sistemas</li>
+                        <li>Varias fuentes de información</li>
+                        <li>Base de datos e historial</li>
+                        <li>Alertas tempranas y acciones automáticas</li>
                         <li>Soporte inicial</li>
                     </ul>
-                    <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20evaluar%20mi%20proceso%20para%20una%20automatizaci%C3%B3n%20integrada%20%28ref%3A%20precio-integrada%29" target="_blank" rel="noopener noreferrer" class="btn-price" data-ev="cta_whatsapp" data-ev-loc="precio_integrada">Evaluar mi proceso</a>
+                    <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20evaluar%20mi%20proceso%20para%20un%20agente%20de%20IA%20integrado%20%28ref%3A%20precio-integrada%29" target="_blank" rel="noopener noreferrer" class="btn-price" data-ev="cta_whatsapp" data-ev-loc="precio_integrada">Evaluar mi proceso</a>
                 </div>
                 <div class="price-card">
                     <h3>Monitoreo y Soporte</h3>
                     <div class="price">Desde $180.000/mes</div>
                     <ul>
-                        <li>Soporte y correcciones</li>
-                        <li>Ajustes y mejoras menores</li>
-                        <li>Monitoreo</li>
+                        <li>Supervisión del agente</li>
+                        <li>Ajuste de reglas y alertas</li>
+                        <li>Correcciones y mejoras menores</li>
                         <li>Mantenimiento de integraciones</li>
                     </ul>
                     <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20consultar%20por%20monitoreo%20y%20soporte%20%28ref%3A%20precio-mantencion%29" target="_blank" rel="noopener noreferrer" class="btn-price" data-ev="cta_whatsapp" data-ev-loc="precio_mantencion">Consultar soporte</a>
@@ -1097,24 +1242,36 @@
 
             <div class="faq-list">
                 <details class="faq-item">
+                    <summary>¿Qué es un agente de IA? ¿Es un chatbot?</summary>
+                    <p>No es un chatbot. Un chatbot espera que alguien le escriba. Un agente trabaja dentro de tu proceso: lee lo que entra por tus sistemas, correos, mensajes y documentos, lo analiza con tus reglas y actúa o avisa sin que nadie se lo pida.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿El agente toma decisiones por su cuenta?</summary>
+                    <p>Solo las que tú definas. Antes de implementarlo acordamos qué puede hacer solo, como registrar o clasificar, y qué debe pasar por una persona, como aprobar un pago o responder a un cliente. Todo lo que hace queda registrado.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Puede anticipar lo que va a pasar?</summary>
+                    <p>No adivina el futuro. Lo que hace es detectar señales tempranas en tus datos (atrasos que se acumulan, montos fuera de lo habitual, un cliente que reclama más de lo normal) y avisarte antes de que se conviertan en un problema. Mientras más historia tenga, más útiles son esas alertas.</p>
+                </details>
+                <details class="faq-item">
                     <summary>¿Necesito cambiar mi sistema actual?</summary>
-                    <p>No necesariamente. Podemos integrar la automatización con sistemas, bases de datos, archivos o APIs que ya utiliza tu empresa.</p>
+                    <p>No necesariamente. El agente se conecta a los sistemas, bases de datos, archivos, correos o APIs que ya utiliza tu empresa.</p>
                 </details>
                 <details class="faq-item">
                     <summary>¿Necesito tener conocimientos de IA?</summary>
                     <p>No. Nosotros nos encargamos de la implementación y de la parte técnica.</p>
                 </details>
                 <details class="faq-item">
-                    <summary>¿Qué documentos se pueden procesar?</summary>
-                    <p>Podemos trabajar con distintos tipos de documentos, como PDFs, formularios, facturas, órdenes de compra e imágenes, dependiendo del caso.</p>
+                    <summary>¿Qué fuentes puede leer el agente?</summary>
+                    <p>Correos, mensajes, planillas, bases de datos, sistemas con API y documentos como PDFs, formularios, facturas, órdenes de compra e imágenes. Qué se puede conectar depende de cada sistema; lo revisamos en el diagnóstico.</p>
                 </details>
                 <details class="faq-item">
                     <summary>¿La IA puede cometer errores?</summary>
-                    <p>Sí. Por eso las soluciones deben incorporar validaciones y, cuando corresponde, revisión humana. El objetivo es automatizar el proceso manteniendo controles adecuados.</p>
+                    <p>Sí. Por eso los agentes incorporan validaciones y, cuando corresponde, revisión humana. El objetivo es que el proceso avance más rápido manteniendo controles adecuados.</p>
                 </details>
                 <details class="faq-item">
-                    <summary>¿Qué pasa con mis documentos? ¿Quedan guardados?</summary>
-                    <p>Los documentos que nos compartas se usan únicamente para evaluar y construir tu automatización. No se comparten con terceros ni se utilizan para entrenar modelos. Si necesitas un acuerdo de confidencialidad por escrito antes de enviarnos nada, lo firmamos sin problema. Para una primera evaluación también puedes enviarnos documentos de prueba o con los datos sensibles tachados.</p>
+                    <summary>¿Qué pasa con mis datos y documentos? ¿Quedan guardados?</summary>
+                    <p>La información que nos compartas se usa únicamente para evaluar y construir tu agente. No se comparte con terceros ni se utiliza para entrenar modelos. Si necesitas un acuerdo de confidencialidad por escrito antes de enviarnos nada, lo firmamos sin problema. Para una primera evaluación también puedes enviarnos datos de prueba o documentos con la información sensible tachada.</p>
                 </details>
                 <details class="faq-item">
                     <summary>¿Y si mis documentos son escaneados o de mala calidad?</summary>
@@ -1122,15 +1279,15 @@
                 </details>
                 <details class="faq-item">
                     <summary>¿Cuánto cuesta?</summary>
-                    <p>Las automatizaciones básicas parten desde $590.000 CLP netos. El precio final depende de la complejidad del proceso y de las integraciones necesarias.</p>
+                    <p>Un agente para un proceso parte desde $590.000 CLP netos. El precio final depende de la complejidad del proceso y de las integraciones necesarias.</p>
                 </details>
                 <details class="faq-item">
                     <summary>¿Cuánto demora?</summary>
-                    <p>Depende del proceso. Una automatización sencilla puede implementarse rápidamente, mientras que una integración con sistemas existentes puede requerir más trabajo. El plazo se define después del diagnóstico.</p>
+                    <p>Depende del proceso. Un agente sobre una sola fuente puede implementarse rápidamente, mientras que uno conectado a varios sistemas requiere más trabajo. El plazo se define después del diagnóstico.</p>
                 </details>
                 <details class="faq-item">
                     <summary>¿Puedo probar antes de contratar?</summary>
-                    <p>El diagnóstico inicial permite revisar tu proceso y determinar si existe una oportunidad concreta de automatización.</p>
+                    <p>El diagnóstico inicial permite revisar tu proceso y determinar si existe una oportunidad concreta para un agente.</p>
                 </details>
             </div>
         </div>
@@ -1138,11 +1295,11 @@
         <!-- ── Cierre + CTA final ── -->
         <div class="section closing">
             <p class="section-label">¿Vamos a hablar de tu proceso?</p>
-            <h2>¿Qué proceso estás haciendo manualmente hoy?</h2>
-            <p class="lead">Cuéntanos cómo funciona. Analizamos el proceso y te mostramos qué parte puede automatizarse, qué tecnología necesitamos y cuánto podría costar.</p>
+            <h2>¿De qué te estás enterando tarde hoy?</h2>
+            <p class="lead">Cuéntanos cómo funciona uno de tus procesos. Te mostramos qué podría leer, analizar e informar un agente, qué necesitamos para conectarlo y cuánto podría costar.</p>
 
             <div class="cta-row">
-                <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20para%20automatizar%20un%20proceso%20%28ref%3A%20cierre%29" target="_blank" rel="noopener noreferrer" class="btn btn-light" data-ev="cta_whatsapp" data-ev-loc="cierre">
+                <a href="https://wa.me/56993779421?text=Hola%2C%20quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20para%20llevar%20un%20agente%20de%20IA%20a%20un%20proceso%20%28ref%3A%20cierre%29" target="_blank" rel="noopener noreferrer" class="btn btn-light" data-ev="cta_whatsapp" data-ev-loc="cierre">
                     Solicita un diagnóstico gratuito
                 </a>
                 <a href="mailto:hernan@thiers.cl" class="btn btn-ghost" data-ev="cta_email" data-ev-loc="cierre">Escribir por correo</a>
@@ -1150,7 +1307,7 @@
         </div>
 
         <div class="legal">
-            <span>Automatización Inteligente de Documentos — un servicio de Thiers.cl Consultoría</span>
+            <span>Agentes de IA para procesos — un servicio de Thiers.cl Consultoría</span>
             <a href="/privacidad/">Privacidad y tratamiento de datos</a>
         </div>
 
@@ -1164,6 +1321,25 @@
         'use strict';
 
         var track = window.thTrack;
+
+        // Las secciones aparecen al entrar en pantalla; "in-view" también dispara la línea de tiempo.
+        var secciones = document.querySelectorAll('.section');
+        if ('IntersectionObserver' in window) {
+            var aparecer = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in-view');
+                        aparecer.unobserve(e.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -12% 0px' });
+            Array.prototype.forEach.call(secciones, function (sec) {
+                sec.classList.add('reveal');
+                aparecer.observe(sec);
+            });
+        } else {
+            Array.prototype.forEach.call(secciones, function (sec) { sec.classList.add('in-view'); });
+        }
 
         // ¿Llegan a ver el precio, o abandonan antes?
         var precios = document.getElementById('precios');

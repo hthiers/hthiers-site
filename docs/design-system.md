@@ -4,8 +4,7 @@ Referencia visual del sitio. La implementación de referencia es la home,
 [public/index.html](../public/index.html): todo lo que se describe aquí está en su `<style>`.
 
 **Estado:** la home, [privacidad/](../public/privacidad/index.html) y la
-[landing](../public/automatizacion-ia/index.html) usan este sistema. La demo conserva el estilo
-anterior (oscuro, Inter) y queda pendiente de migrar.
+[landing](../public/automatizacion-ia/index.html) usan este sistema.
 
 ---
 
@@ -142,7 +141,7 @@ párrafo corto.
 
 ### Grilla de clientes (`.clients`)
 
-Seis columnas (3 en tablet, 2 en móvil). Tarjeta blanca con borde `--line`; logo en escala de grises
+Cuatro columnas (4 en tablet, 2 en móvil), para que 8 logos llenen dos filas. Tarjeta blanca con borde `--line`; logo en escala de grises
 al 60 % que recupera el color en hover. Logos claros: clase `.invert`.
 
 ### Bloque de cierre (`.closing`)
@@ -168,8 +167,23 @@ Tres columnas: marca y cargo, servicios, contacto. Debajo, una franja con © y e
 
 ## 7. Interacción y responsive
 
-- Transiciones de 0.2s sobre `background`, `color`, `border-color` y `transform`. Sin animaciones al
-  cargar ni carruseles.
+- Transiciones de 0.2s sobre `background`, `color`, `border-color` y `transform`. Sin carruseles.
+
+### Movimiento (desde 2026-12-21)
+
+Las ilustraciones de agentes pueden estar "vivas", siempre con calma:
+
+- **Pulsos:** un trazo punteado en `--accent` (`stroke-dasharray: 0.1 16`, punta redonda, 3.5px) que
+  avanza sobre una línea `--ink-3` animando `stroke-dashoffset`. Representa información que viaja.
+- **Anillos que respiran:** un círculo de 1.5px en `--accent` que crece y se desvanece (2.8s) alrededor
+  de un agente o un aviso. **Parpadeo** suave (opacidad 1 → 0.3) solo para un punto de alerta.
+- **Secuencias:** un borde interior de 1.5px en `--accent` que recorre los pasos de un flujo.
+- **Al hacer scroll:** las secciones aparecen con opacidad y 18px de desplazamiento (0.7s), una vez.
+  Las líneas de tiempo se dibujan al entrar en pantalla.
+- Solo CSS (`@keyframes`, sin SMIL ni librerías). JavaScript solo para añadir `in-view` con
+  `IntersectionObserver`; sin JS, todo se ve en su estado final.
+- Ciclos lentos (1.6–7.5s), desfasados con `animation-delay` negativo para que no laten al unísono.
+- Todo se detiene con `prefers-reduced-motion: reduce`.
 - **Breakpoints:** `960px` (servicios a 2 columnas, clientes a 3) y `760px` (todo a una columna;
   la navegación queda solo con el botón "Conversemos").
 - Sin scroll horizontal a ningún ancho; margen lateral mínimo 16px.

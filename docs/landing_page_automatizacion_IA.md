@@ -1,5 +1,7 @@
 # Landing Page — Automatización Inteligente de Documentos y Procesos Administrativos
 
+> **Posicionamiento actualizado (2026-12-21):** el servicio se presenta ahora como *agentes de IA inyectados en procesos*, con la lectura de documentos como primer caso. El producto, los mensajes y los nombres de los planes vigentes están en [estrategia_agentes_ia.md](estrategia_agentes_ia.md). Este documento sigue valiendo para el tono (§23), los mensajes prohibidos (§22), el funnel (§30) y la métrica principal (§32).
+
 ## 1. Objetivo del documento
 
 Este documento define el contenido, estructura, mensajes y recomendaciones para construir una landing page destinada a vender un servicio de **automatización inteligente de documentos y procesos administrativos utilizando IA**.

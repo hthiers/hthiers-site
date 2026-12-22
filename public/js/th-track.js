@@ -1,6 +1,6 @@
 /*
  * Instrumentación de conversiones — puesta, pero dormida a propósito.
- * Compartida por la landing (/automatizacion-ia/) y la demo (/automatizacion-ia/demo/).
+ * La carga la landing (/automatizacion-ia/).
  *
  * Hoy NO hay proveedor conectado, así que no se registra nada: es lo esperado,
  * no un error. La medición actual es Cloudflare Web Analytics (visitas) más el
