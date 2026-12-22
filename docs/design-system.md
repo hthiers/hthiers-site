@@ -221,7 +221,7 @@ Las ilustraciones SVG usan `transform-box: fill-box` para escalar cada pieza des
 | Landing, cuatro verbos | Lee: una línea recorre el documento. Discierne: un pulso toma una rama. Anticipa: la proyección avanza. Informa: el aviso parpadea |
 | Landing, solución | Los pasos del flujo se iluminan en secuencia |
 | Landing, todas las secciones | Aparecen al entrar en pantalla (opacidad y 8 px) |
-- **Breakpoints:** `960px` (servicios a 2 columnas, clientes a 3) y `760px` (todo a una columna;
+- **Breakpoints:** `960px` (servicios a 2 columnas; clientes siguen en 4) y `760px` (todo a una columna;
   la navegación queda solo con el botón "Conversemos").
 - Sin scroll horizontal a ningún ancho; margen lateral mínimo 16px.
 
